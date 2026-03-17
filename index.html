@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홈페이지 제작 견적 서비스</title>
+  <meta name="description" content="홈페이지 제작 견적을 빠르게 확인하고 이메일로 견적서를 받아보세요." />
+
+  <style>
+    :root {
+      --primary: #1946b9;
+      --primary-dark: #143894;
+      --primary-light: #eef4ff;
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --subtext: #6b7280;
+      --line: #d9e1ec;
+      --success: #0f9d58;
+      --danger: #c0392b;
+      --shadow: 0 14px 40px rgba(14, 30, 62, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1946b9 0%, #2f6ef0 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 860px;
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    .progress-wrap {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .progress-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-count {
+      font-size: 13px;
+      color: var(--subtext);
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e7edf7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      width: 16.66%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #4d83f5);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .step-chip {
+      text-align: center;
+      padding: 12px 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--subtext);
+    }
+
+    .step-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .wizard {
+      min-width: 0;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel-head {
+      margin-bottom: 24px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .panel-desc {
+      margin: 0;
+      color: var(--subtext);
+      font-size: 15px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-grid.one {
+      grid-template-columns: 1fr;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .label .req {
+      color: var(--danger);
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 15px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(25, 70, 185, 0.10);
+    }
+
+    .hint {
+      margin-top: -2px;
+      font-size: 12px;
+      color: var(--subtext);
+    }
+
+    .card-select {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .option-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .option-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 10px 24px rgba(25, 70, 185, 0.08);
+    }
+
+    .option-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .option-desc {
+      font-size: 13px;
+      color: var(--subtext);
+      margin-bottom: 12px;
+    }
+
+    .option-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .check-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 15px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .check-card:hover {
+      border-color: var(--primary);
+    }
+
+    .check-card input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .check-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .check-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .check-desc {
+      font-size: 12px;
+      color: var(--subtext);
+    }
+
+    .inline-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .inline-choice {
+      position: relative;
+    }
+
+    .inline-choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .inline-choice span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 94px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--subtext);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .inline-choice input:checked + span {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .site-extra-box {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px dashed #bdd0f8;
+      background: #f7faff;
+    }
+
+    .site-extra-box.active {
+      display: block;
+    }
+
+    .summary-card {
+      position: sticky;
+      top: 20px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .summary-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .summary-desc {
+      margin: 0 0 20px;
+      color: var(--subtext);
+      font-size: 13px;
+    }
+
+    .summary-box {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      margin-bottom: 16px;
+    }
+
+    .summary-box h4 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e6ebf2;
+      font-size: 14px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .summary-row strong {
+      text-align: right;
+    }
+
+    .total-box {
+      background: linear-gradient(135deg, #f0f5ff 0%, #edf3ff 100%);
+      border: 1px solid #cddcff;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .total-label {
+      font-size: 13px;
+      color: var(--subtext);
+      margin-bottom: 6px;
+    }
+
+    .total-price {
+      font-size: 30px;
+      line-height: 1.1;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .total-sub {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .recommend-box {
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .recommend-box strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--primary);
+    }
+
+    .panel-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      border: 0;
+      border-radius: 14px;
+      padding: 0 22px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(25, 70, 185, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .review-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .review-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .review-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .review-value {
+      font-size: 14px;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .agree-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fafcff;
+    }
+
+    .agree-line {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .agree-line input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      margin-top: 2px;
+      flex: 0 0 auto;
+    }
+
+    .mobile-submit-bar {
+      display: none;
+    }
+
+    @media (max-width: 1180px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        padding: 28px 22px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .step-nav {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .form-grid,
+      .card-select,
+      .check-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 22px 18px 92px;
+      }
+
+      .panel-title {
+        font-size: 24px;
+      }
+
+      .mobile-submit-bar {
+        display: block;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 50;
+        background: #fff;
+        border: 1px solid var(--line);
+        box-shadow: 0 14px 32px rgba(14, 30, 62, 0.14);
+        border-radius: 18px;
+        padding: 12px;
+      }
+
+      .mobile-submit-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .mobile-price-label {
+        font-size: 12px;
+        color: var(--subtext);
+      }
+
+      .mobile-price-value {
+        font-size: 20px;
+        font-weight: 900;
+        color: var(--primary);
+      }
+
+      .mobile-next-btn {
+        min-width: 116px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="hero-badge">VAT 포함 견적</span>
+        <span class="hero-badge">맞춤형 자동 계산</span>
+        <span class="hero-badge">이메일 견적서 발송</span>
+      </div>
+      <h1>홈페이지 제작 견적을 빠르게 확인해보세요</h1>
+      <p>
+        사이트 유형, 필요한 기능, 디자인 범위를 선택하면 예상 견적과 제작 방향을 바로 확인할 수 있습니다.
+        입력 완료 후 이메일로 견적서를 보내드립니다.
+      </p>
+    </section>
+
+    <section class="progress-wrap">
+      <div class="progress-top">
+        <div class="progress-title">단계형 견적 설정</div>
+        <div class="progress-count"><span id="progressCurrent">1</span> / 6 단계</div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="step-nav" id="stepNav">
+        <div class="step-chip active">1. 기본 정보</div>
+        <div class="step-chip">2. 사이트 유형</div>
+        <div class="step-chip">3. 기능 선택</div>
+        <div class="step-chip">4. 디자인/운영</div>
+        <div class="step-chip">5. 자료/일정</div>
+        <div class="step-chip">6. 최종 제출</div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="wizard">
+        <!-- 
+          역할:
+          기존 Apps Script doPost와 연결되는 메인 폼
+          action 값만 실제 웹앱 URL로 교체하면 된다.
+        -->
+        <form id="quoteForm" method="post" action="">
+          <input type="hidden" name="inquiry_id" id="inquiryIdHidden">
+          <input type="hidden" name="quote_id" id="quoteIdHidden">
+          <input type="hidden" name="_next" value="" />
+
+          <!-- STEP 1 -->
+          <section class="panel active" data-step="1">
+            <div class="panel-head">
+              <div class="step-badge">STEP 1</div>
+              <h2 class="panel-title">기본 정보를 입력해주세요</h2>
+              <p class="panel-desc">견적 안내와 상담 진행에 필요한 기본 정보입니다.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label class="label">기관명/업체명<span class="req">*</span></label>
+                <input type="text" name="기관명/업체명" placeholder="예: 아이이음" required />
+              </div>
+
+              <div class="field">
+                <label class="label">브랜드명/서비스명</label>
+                <input type="text" name="브랜드명/서비스명" placeholder="예: 이음소프트" />
+              </div>
+
+              <div class="field">
+                <label class="label">담당자 이름<span class="req">*</span></label>
+                <input type="text" name="담당자 이름" placeholder="예: 홍길동부장" required />
+              </div>
+
+              <div class="field">
+                <label class="label">연락처<span class="req">*</span></label>
+                <input type="tel" name="연락처" placeholder="예: 010-1234-5678" required />
+              </div>
+
+              <div class="field">
+                <label class="label">이메일<span class="req">*</span></label>
+                <input type="email" name="이메일" placeholder="예: hello@example.com" required />
+              </div>
+
+              <div class="field">
+                <label class="label">기존 홈페이지 주소</label>
+                <input type="url" name="기존 홈페이지 주소" placeholder="https://example.com" />
+              </div>
+
+              <div class="field full">
+                <label class="label">업종/분야</label>
+                <input type="text" name="업종/분야" placeholder="예: 교육, 음식점, 병원, 제조업, 쇼핑몰, 협회 등" />
+              </div>
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" class="btn btn-outline" disabled>이전</button>
+              <button type="button" class="btn btn-primary next-step">다음 단계</button>
+            </div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section class="panel" data-step="2">
+            <div class="panel-head">
+              <div class="step-badge">STEP 2</div>
+              <h2 class="panel-title">어떤 유형의 사이트가 필요하신가요?</h2>
+              <p class="panel-desc">사이트 유형에 따라 기본 구성과 예상 금액이 달라집니다.</p>
+            </div>
+
+            <!-- 
+              역할:
+              사이트 유형 카드 선택
+              실제 제출은 hidden radio name="사이트 유형" 으로 전달
+            -->
+            <div class="card-select" id="siteTypeCards">
+              <label class="option-card" data-site="corporate">
+                <input type="radio" name="사이트 유형" value="corporate" />
+                <div class="option-title">기업/기관 홈페이지</div>
+                <div class="option-desc">회사 소개, 사업 안내, 문의 유도에 적합합니다.</div>
+                <div class="option-meta">기본형 5~7페이지</div>
+              </label>
+
+              <label class="option-card" data-site="landing">
+                <input type="radio" name="사이트 유형" value="landing" />
+                <div class="option-title">랜딩페이지</div>
+                <div class="option-desc">광고 유입과 전환 중심의 단일 페이지입니다.</div>
+                <div class="option-meta">빠른 제작 / 핵심 CTA</div>
+              </label>
+
+              <label class="option-card" data-site="shop">
+                <input type="radio" name="사이트 유형" value="shop" />
+                <div class="option-title">쇼핑몰</div>
+                <div class="option-desc">상품 진열, 주문, 결제 흐름 중심입니다.</div>
+                <div class="option-meta">영카트/쇼핑 기능</div>
+              </label>
+
+              <label class="option-card" data-site="portfolio">
+                <input type="radio" name="사이트 유형" value="portfolio" />
+                <div class="option-title">포트폴리오</div>
+                <div class="option-desc">작업 사례와 브랜드 이미지를 강조합니다.</div>
+                <div class="option-meta">작품/프로젝트 중심</div>
+              </label>
+
+              <label class="option-card" data-site="community">
+                <input type="radio" name="사이트 유형" value="community" />
+                <div class="option-title">커뮤니티형 사이트</div>
+                <div class="option-desc">회원, 게시판, 자료 공유 구조에 적합합니다.</div>
+                <div class="option-meta">회원/게시판형</div>
+              </label>
+
+              <label class="option-card" data-site="reservation">
+                <input type="radio" name="사이트 유형" value="reservation" />
+                <div class="option-title">예약/상담 중심 사이트</div>
+                <div class="option-desc">상담 신청, 예약 접수 중심 구조입니다.</div>
+                <div class="option-meta">예약/문의 흐름</div>
+              </label>
+            </div>
+
+            <div class="form-grid" style="margin-top:18px;">
+              <div class="field">
+                <label class="label">진행 형태</label>
+                <select name="진행 형태">
+                  <option value="">선택해주세요</option>
+                  <option value="신규 제작">신규 제작</option>
+                  <option value="리뉴얼">리뉴얼</option>
+                  <option value="일부 개편">일부 개편</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label">주요 방문 대상</label>
+                <input type="text" name="주요 방문 대상" placeholder="예: 학부모, 기업 고객, 일반 소비자" />
+              </div>
+
+              <div class="field full">
+                <label class="label">홈페이지 제작 목적</label>
+                <textarea name="홈페이지 제작 목적" placeholder="예: 회사 소개 강화, 문의 전환 증가, 브랜드 신뢰도 향상"></textarea>
+              </div>
+
+              <div class="field full">
+                <label class="label">가장 강조하고 싶은 내용</label>
+                <textarea name="가장 강조하고 싶은 내용" placeholder="예: 전문성, 후기, 포트폴리오, 예약 편의성"></textarea>
+              </div>
+            </div>
+
+            <!-- 사이트 유형별 추가 질문 -->
+            <div id="extra-corporate" class="site-extra-box">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="label">기업형_핵심 페이지</label>
+                  <input type="text" name="기업형_핵심 페이지" placeholder="예: 회사소개, 사업소개, 문의하기" />
+                </div>
+                <div class="field">
+                  <label class="label">기업형_강조할 강점</label>
+                  <input type="text" name="기업형_강조할 강점" placeholder="예: 신뢰도, 전문성, 실적" />
+                </div>
+              </div>
+            </div>
+
+            <div id="extra-landing" class="site-extra-box">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="label">랜딩형_전환 목표</label>
+                  <input type="text" name="랜딩형_전환 목표" placeholder="예: 상담 신청, 회원가입, 문의 접수" />
+                </div>
+                <div class="field">
+                  <label class="label">랜딩형_유입 경로</label>
+                  <input type="text" name="랜딩형_유입 경로" placeholder="예: 네이버 광고, 인스타그램, 링크 공유" />
+                </div>
+                <div class="field full">
+                  <label class="label">랜딩형_CTA 문구</label>
+                  <input type="text" name="랜딩형_CTA 문구" placeholder="예: 지금 상담받기 / 무료 체험 신청하기" />
+                </div>
+              </div>
+            </div>
+
+            <div id="extra-shop" class="site-extra-box">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="label">쇼핑몰형_상품 수</label>
+                  <input type="text" name="쇼핑몰형_상품 수" placeholder="예: 30개 / 100개 이상" />
+                </div>
+                <div class="field">
+                  <label class="label">쇼핑몰형_결제 방식</label>
+                  <input type="text" name="쇼핑몰형_결제 방식" placeholder="예: 카드, 무통장, 간편결제" />
+                </div>
+                <div class="field full">
+                  <label class="label">쇼핑몰형_배송 관련 요청</label>
+                  <textarea name="쇼핑몰형_배송 관련 요청" placeholder="예: 무료배송, 조건부 배송, 제주 추가비"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div id="extra-portfolio" class="site-extra-box">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="label">포트폴리오형_작품 수</label>
+                  <input type="text" name="포트폴리오형_작품 수" placeholder="예: 20개 / 50개 이상" />
+                </div>
+                <div class="field">
+                  <label class="label">포트폴리오형_소개 방식</label>
+                  <input type="text" name="포트폴리오형_소개 방식" placeholder="예: 카드형, 갤러리형, 상세 페이지형" />
+                </div>
+              </div>
+            </div>
+
+            <div id="extra-community" class="site-extra-box">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="label">커뮤니티형_필요 기능</label>
+                  <input type="text" name="커뮤니티형_필요 기능" placeholder="예: 회원등급, 게시판, 자료실" />
+                </div>
+                <div class="field">
+                  <label class="label">커뮤니티형_이용자 성격</label>
+                  <input type="text" name="커뮤니티형_이용자 성격" placeholder="예: 내부회원용 / 공개 커뮤니티 / 학부모용" />
+                </div>
+              </div>
+            </div>
+
+            <div id="extra-reservation" class="site-extra-box">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="label">예약형_예약 방식</label>
+                  <input type="text" name="예약형_예약 방식" placeholder="예: 날짜 선택형, 시간 선택형, 상담 신청형" />
+                </div>
+                <div class="field">
+                  <label class="label">예약형_연락 방식</label>
+                  <input type="text" name="예약형_연락 방식" placeholder="예: 문자, 카카오톡, 이메일" />
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" class="btn btn-outline prev-step">이전</button>
+              <button type="button" class="btn btn-primary next-step">다음 단계</button>
+            </div>
+          </section>
+
+          <!-- STEP 3 -->
+          <section class="panel" data-step="3">
+            <div class="panel-head">
+              <div class="step-badge">STEP 3</div>
+              <h2 class="panel-title">필요한 기능을 선택해주세요</h2>
+              <p class="panel-desc">운영에 필요한 기능을 선택하면 예상 견적에 반영됩니다.</p>
+            </div>
+
+            <div class="check-grid" id="featureCards">
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="공지사항 게시판" />
+                <div>
+                  <div class="check-title">공지사항 게시판</div>
+                  <div class="check-desc">기본 공지 및 게시글 관리</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="갤러리/포트폴리오" />
+                <div>
+                  <div class="check-title">갤러리/포트폴리오</div>
+                  <div class="check-desc">이미지형 리스트, 사례 노출</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="문의 폼" />
+                <div>
+                  <div class="check-title">문의 폼</div>
+                  <div class="check-desc">이메일/문의 접수 폼</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="예약 기능" />
+                <div>
+                  <div class="check-title">예약 기능</div>
+                  <div class="check-desc">날짜/상담 신청 중심</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="자료 다운로드" />
+                <div>
+                  <div class="check-title">자료 다운로드</div>
+                  <div class="check-desc">첨부자료/자료실 제공</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="회원가입/로그인" />
+                <div>
+                  <div class="check-title">회원가입/로그인</div>
+                  <div class="check-desc">회원 기능 및 로그인 구조</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="쇼핑몰 기능" />
+                <div>
+                  <div class="check-title">쇼핑몰 기능</div>
+                  <div class="check-desc">상품, 주문, 구매 흐름</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="팝업 공지" />
+                <div>
+                  <div class="check-title">팝업 공지</div>
+                  <div class="check-desc">공지 팝업 노출</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="SNS 연동" />
+                <div>
+                  <div class="check-title">SNS 연동</div>
+                  <div class="check-desc">인스타그램/유튜브/블로그 연결</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="지도/위치 안내" />
+                <div>
+                  <div class="check-title">지도/위치 안내</div>
+                  <div class="check-desc">위치 정보 및 길찾기 연결</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="다국어" />
+                <div>
+                  <div class="check-title">다국어</div>
+                  <div class="check-desc">언어 전환 구조</div>
+                </div>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="필요 기능[]" value="결제 연동" />
+                <div>
+                  <div class="check-title">결제 연동</div>
+                  <div class="check-desc">PG 및 결제 흐름 연동</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="form-grid" style="margin-top:18px;">
+              <div class="field full">
+                <label class="label">희망 메뉴 구조</label>
+                <textarea name="희망 메뉴 구조" placeholder="예: 회사소개 / 서비스 / 포트폴리오 / 공지사항 / 문의하기"></textarea>
+              </div>
+
+              <div class="field full">
+                <label class="label">참고 사이트 주소</label>
+                <textarea name="참고 사이트 주소" placeholder="예: https://example.com&#10;https://sample.com"></textarea>
+              </div>
+
+              <div class="field full">
+                <label class="label">기타 필요한 기능</label>
+                <textarea name="기타 필요한 기능" placeholder="예: 관리자에서 메인배너 수정, 특정 양식 다운로드, 멤버십 기능"></textarea>
+              </div>
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" class="btn btn-outline prev-step">이전</button>
+              <button type="button" class="btn btn-primary next-step">다음 단계</button>
+            </div>
+          </section>
+
+          <!-- STEP 4 -->
+          <section class="panel" data-step="4">
+            <div class="panel-head">
+              <div class="step-badge">STEP 4</div>
+              <h2 class="panel-title">디자인과 운영 범위를 선택해주세요</h2>
+              <p class="panel-desc">페이지 수, 디자인 난이도, 유지보수 선택에 따라 견적이 자동 계산됩니다.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label class="label">예상 페이지 수</label>
+                <input type="text" name="예상 페이지 수" placeholder="예: 5 / 10 / 15" />
+                <div class="hint">숫자로 입력하면 예상 추가 페이지 비용이 자동 반영됩니다.</div>
+              </div>
+
+              <div class="field">
+                <label class="label">디자인 난이도</label>
+                <div class="inline-choices">
+                  <label class="inline-choice">
+                    <input type="radio" name="디자인 난이도" value="basic" />
+                    <span>기본형</span>
+                  </label>
+                  <label class="inline-choice">
+                    <input type="radio" name="디자인 난이도" value="standard" />
+                    <span>일반 맞춤형</span>
+                  </label>
+                  <label class="inline-choice">
+                    <input type="radio" name="디자인 난이도" value="premium" />
+                    <span>고급 맞춤형</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label">유지보수</label>
+                <div class="inline-choices">
+                  <label class="inline-choice">
+                    <input type="radio" name="유지보수" value="none" />
+                    <span>미포함</span>
+                  </label>
+                  <label class="inline-choice">
+                    <input type="radio" name="유지보수" value="1m" />
+                    <span>1개월</span>
+                  </label>
+                  <label class="inline-choice">
+                    <input type="radio" name="유지보수" value="3m" />
+                    <span>3개월</span>
+                  </label>
+                  <label class="inline-choice">
+                    <input type="radio" name="유지보수" value="6m" />
+                    <span>6개월</span>
+                  </label>
+                  <label class="inline-choice">
+                    <input type="radio" name="유지보수" value="12m" />
+                    <span>12개월</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label">선호 색상</label>
+                <input type="text" name="선호 색상" placeholder="예: 블루, 화이트, 블랙" />
+              </div>
+
+              <div class="field">
+                <label class="label">희망 분위기</label>
+                <input type="text" name="희망 분위기" placeholder="예: 전문적 / 깔끔함 / 프리미엄 / 따뜻함" />
+              </div>
+
+              <div class="field">
+                <label class="label">디자인 자료 보유 여부</label>
+                <select name="디자인 자료 보유 여부">
+                  <option value="">선택해주세요</option>
+                  <option value="있음">있음</option>
+                  <option value="일부 있음">일부 있음</option>
+                  <option value="없음">없음</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" class="btn btn-outline prev-step">이전</button>
+              <button type="button" class="btn btn-primary next-step">다음 단계</button>
+            </div>
+          </section>
+
+          <!-- STEP 5 -->
+          <section class="panel" data-step="5">
+            <div class="panel-head">
+              <div class="step-badge">STEP 5</div>
+              <h2 class="panel-title">자료와 일정을 알려주세요</h2>
+              <p class="panel-desc">제작 범위를 더 정확하게 검토하기 위한 참고 정보입니다.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field full">
+                <label class="label">기관/업체 소개</label>
+                <textarea name="기관/업체 소개" placeholder="기관/업체 소개, 주요 서비스, 강점 등을 적어주세요."></textarea>
+              </div>
+
+              <div class="field full">
+                <label class="label">보유 자료</label>
+                <div class="check-grid">
+                  <label class="check-card">
+                    <input type="checkbox" name="보유 자료[]" value="로고" />
+                    <div>
+                      <div class="check-title">로고</div>
+                      <div class="check-desc">AI, PNG, SVG 등</div>
+                    </div>
+                  </label>
+
+                  <label class="check-card">
+                    <input type="checkbox" name="보유 자료[]" value="브랜드 가이드" />
+                    <div>
+                      <div class="check-title">브랜드 가이드</div>
+                      <div class="check-desc">색상, 폰트, 스타일 기준</div>
+                    </div>
+                  </label>
+
+                  <label class="check-card">
+                    <input type="checkbox" name="보유 자료[]" value="텍스트 원고" />
+                    <div>
+                      <div class="check-title">텍스트 원고</div>
+                      <div class="check-desc">회사 소개, 서비스 설명</div>
+                    </div>
+                  </label>
+
+                  <label class="check-card">
+                    <input type="checkbox" name="보유 자료[]" value="사진/이미지" />
+                    <div>
+                      <div class="check-title">사진/이미지</div>
+                      <div class="check-desc">제품/공간/인물 이미지</div>
+                    </div>
+                  </label>
+
+                  <label class="check-card">
+                    <input type="checkbox" name="보유 자료[]" value="영상" />
+                    <div>
+                      <div class="check-title">영상</div>
+                      <div class="check-desc">배너/소개 영상 등</div>
+                    </div>
+                  </label>
+
+                  <label class="check-card">
+                    <input type="checkbox" name="보유 자료[]" value="기존 사이트 자료" />
+                    <div>
+                      <div class="check-title">기존 사이트 자료</div>
+                      <div class="check-desc">관리자 정보, DB 등</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field full">
+                <label class="label">자료 관련 추가 설명</label>
+                <textarea name="자료 관련 추가 설명" placeholder="예: 로고만 있고 원고는 없음 / 사진은 추후 전달 예정"></textarea>
+              </div>
+
+              <div class="field">
+                <label class="label">예산 범위</label>
+                <select name="예산 범위">
+                  <option value="">선택해주세요</option>
+                  <option value="100만원 이하">100만원 이하</option>
+                  <option value="100~200만원">100~200만원</option>
+                  <option value="200~300만원">200~300만원</option>
+                  <option value="300~500만원">300~500만원</option>
+                  <option value="500만원 이상">500만원 이상</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label">희망 오픈일</label>
+                <input type="date" name="희망 오픈일" />
+              </div>
+
+              <div class="field full">
+                <label class="label">일정 관련 메모</label>
+                <textarea name="일정 관련 메모" placeholder="예: 행사 전 오픈 필요 / 5월 초까지 시안 희망"></textarea>
+              </div>
+
+              <div class="field full">
+                <label class="label">기타 요청사항</label>
+                <textarea name="기타 요청사항" placeholder="예: 모바일 우선 구성, 관리자 편집 기능 중요, PDF 다운로드 필요"></textarea>
+              </div>
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" class="btn btn-outline prev-step">이전</button>
+              <button type="button" class="btn btn-primary next-step">다음 단계</button>
+            </div>
+          </section>
+
+          <!-- STEP 6 -->
+          <section class="panel" data-step="6">
+            <div class="panel-head">
+              <div class="step-badge">STEP 6</div>
+              <h2 class="panel-title">최종 내용을 확인하고 견적서를 받아보세요</h2>
+              <p class="panel-desc">입력하신 내용을 바탕으로 예상 견적과 안내 자료가 이메일로 발송됩니다.</p>
+            </div>
+
+            <div class="review-grid" id="reviewGrid">
+              <div class="review-item">
+                <div class="review-title">기본 정보</div>
+                <div class="review-value" id="reviewBasic">입력 내용이 여기에 표시됩니다.</div>
+              </div>
+
+              <div class="review-item">
+                <div class="review-title">사이트 및 기능</div>
+                <div class="review-value" id="reviewSite">선택 내용이 여기에 표시됩니다.</div>
+              </div>
+
+              <div class="review-item">
+                <div class="review-title">디자인 및 일정</div>
+                <div class="review-value" id="reviewDesign">선택 내용이 여기에 표시됩니다.</div>
+              </div>
+            </div>
+
+            <div class="agree-box">
+              <div class="agree-line">
+                <input type="checkbox" id="privacyAgree" name="개인정보 수집 동의" value="동의" />
+                <label for="privacyAgree">
+                  견적 상담 및 회신을 위한 개인정보 수집에 동의합니다.
+                </label>
+              </div>
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" class="btn btn-outline prev-step">이전</button>
+              <button type="submit" class="btn btn-primary">견적서 이메일로 받기</button>
+            </div>
+          </section>
+        </form>
+      </div>
+
+      <!-- 
+        역할:
+        실시간 견적 요약 패널
+        프론트 계산 미리보기용
+      -->
+      <aside class="summary-card">
+        <h3 class="summary-title">예상 견적 요약</h3>
+        <p class="summary-desc">현재 선택한 항목을 기준으로 자동 계산된 예상 금액입니다.</p>
+
+        <div class="summary-box">
+          <h4>선택 정보</h4>
+          <div class="summary-row">
+            <span>사이트 유형</span>
+            <strong id="summarySiteType">미선택</strong>
+          </div>
+          <div class="summary-row">
+            <span>선택 기능</span>
+            <strong id="summaryFeatureCount">0개</strong>
+          </div>
+          <div class="summary-row">
+            <span>예상 페이지 수</span>
+            <strong id="summaryPageCount">기본 포함</strong>
+          </div>
+          <div class="summary-row">
+            <span>디자인 난이도</span>
+            <strong id="summaryDesign">미선택</strong>
+          </div>
+          <div class="summary-row">
+            <span>유지보수</span>
+            <strong id="summaryMaintenance">미선택</strong>
+          </div>
+        </div>
+
+        <div class="total-box">
+          <div class="total-label">예상 총 견적</div>
+          <div class="total-price" id="summaryTotal">0원</div>
+          <div class="total-sub">
+            <div>공급가액: <strong id="summarySupply">0원</strong></div>
+            <div>부가가치세(VAT): <strong id="summaryVat">0원</strong></div>
+          </div>
+        </div>
+
+        <div class="recommend-box">
+          <strong>추천 안내</strong>
+          <div id="summaryRecommendation">
+            사이트 유형과 기능을 선택하면 추천 제작 방향이 여기에 표시됩니다.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="mobile-submit-bar">
+    <div class="mobile-submit-inner">
+      <div>
+        <div class="mobile-price-label">예상 총 견적</div>
+        <div class="mobile-price-value" id="mobileSummaryTotal">0원</div>
+      </div>
+      <button type="button" class="btn btn-primary mobile-next-btn" id="mobileNextBtn">다음</button>
+    </div>
+  </div>
+  <script src="./config.js?v=20260316-fixed"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const quoteForm = document.getElementById('quoteForm');
+      const appsScriptUrl = window.APP_CONFIG && window.APP_CONFIG.APPS_SCRIPT_URL
+        ? window.APP_CONFIG.APPS_SCRIPT_URL
+        : '';
+
+      if (window.APP_UTILS && quoteForm) {
+        window.APP_UTILS.configurePostForm(quoteForm, 'thanks.html');
+      }
+
+      if (quoteForm && appsScriptUrl) {
+        quoteForm.action = appsScriptUrl;
+      }
+    });
+      /*
+      역할:
+      프론트 미리보기용 단가표
+      백엔드 Apps Script 기준과 최대한 유사하게 맞춘 값
+    */
+    const PRICE_CONFIG = {
+      siteBase: {
+        corporate: 1200000,
+        landing: 700000,
+        shop: 2000000,
+        portfolio: 900000,
+        community: 1500000,
+        reservation: 1300000
+      },
+      features: {
+        '공지사항 게시판': 100000,
+        '갤러리/포트폴리오': 200000,
+        '문의 폼': 150000,
+        '예약 기능': 500000,
+        '자료 다운로드': 200000,
+        '회원가입/로그인': 300000,
+        '쇼핑몰 기능': 2000000,
+        '팝업 공지': 100000,
+        'SNS 연동': 100000,
+        '지도/위치 안내': 100000,
+        '다국어': 1500000,
+        '결제 연동': 800000
+      },
+      includedPages: 5,
+      extraPagePrice: 80000,
+      design: {
+        basic: 0,
+        standard: 300000,
+        premium: 700000
+      },
+      maintenance: {
+        none: 0,
+        '1m': 100000,
+        '3m': 250000,
+        '6m': 450000,
+        '12m': 800000
+      }
+    };
+
+    /*
+      역할:
+      단계형 폼 이동 제어
+    */
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    const stepChips = Array.from(document.querySelectorAll('.step-chip'));
+    const progressFill = document.getElementById('progressFill');
+    const progressCurrent = document.getElementById('progressCurrent');
+    const mobileNextBtn = document.getElementById('mobileNextBtn');
+    let currentStep = 1;
+
+    stepChips.forEach((chip, idx) => {
+      chip.dataset.step = String(idx + 1);
+      chip.style.cursor = 'pointer';
+    });
+
+    function showStep(step) {
+      currentStep = step;
+
+      panels.forEach(panel => {
+        panel.classList.toggle('active', Number(panel.dataset.step) === step);
+      });
+
+      stepChips.forEach((chip, idx) => {
+        chip.classList.toggle('active', idx + 1 === step);
+      });
+
+      progressCurrent.textContent = String(step);
+      progressFill.style.width = ((step / 6) * 100) + '%';
+
+      mobileNextBtn.textContent = step >= 6 ? '제출 전 확인' : '다음';
+      buildReview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getStepOneFields() {
+      const panel = document.querySelector('.panel[data-step="1"]');
+      return panel ? Array.from(panel.querySelectorAll('input[required], select[required], textarea[required]')) : [];
+    }
+
+    function validateStep(step) {
+      if (step === 1) {
+        const fields = getStepOneFields();
+        const firstInvalid = fields.find(field => !String(field.value || '').trim());
+        if (firstInvalid) {
+          alert('1. 기본 정보의 필수 항목을 모두 입력해주세요.');
+          firstInvalid.focus();
+          return false;
+        }
+      }
+
+      if (step === 2) {
+        if (!getSelectedSiteType()) {
+          alert('2. 사이트 유형을 먼저 선택해주세요.');
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function validateMoveToStep(targetStep) {
+      for (let step = 1; step < targetStep; step += 1) {
+        if (!validateStep(step)) {
+          showStep(step);
+          return false;
+        }
+      }
+      return true;
+    }
+
+    document.querySelectorAll('.next-step').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (currentStep < 6 && validateStep(currentStep)) {
+          showStep(currentStep + 1);
+        }
+      });
+    });
+
+    document.querySelectorAll('.prev-step').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (currentStep > 1) showStep(currentStep - 1);
+      });
+    });
+
+    stepChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const targetStep = Number(chip.dataset.step || '1');
+        if (targetStep === currentStep) return;
+        if (targetStep > currentStep) {
+          if (!validateMoveToStep(targetStep)) {
+            alert('필수 정보를 입력 후 이동하세요.');
+            return;
+          }
+        }
+        showStep(targetStep);
+      });
+    });
+
+    mobileNextBtn.addEventListener('click', () => {
+      if (currentStep < 6) {
+        if (validateStep(currentStep)) {
+          showStep(currentStep + 1);
+        }
+      } else {
+        buildReview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    /*
+      역할:
+      사이트 유형 카드 활성화 및 추가 질문 표시
+    */
+    const siteCards = document.querySelectorAll('#siteTypeCards .option-card');
+    const siteExtraBoxes = {
+      corporate: document.getElementById('extra-corporate'),
+      landing: document.getElementById('extra-landing'),
+      shop: document.getElementById('extra-shop'),
+      portfolio: document.getElementById('extra-portfolio'),
+      community: document.getElementById('extra-community'),
+      reservation: document.getElementById('extra-reservation')
+    };
+
+    siteCards.forEach(card => {
+      card.addEventListener('click', () => {
+        siteCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+
+        const site = card.dataset.site;
+        Object.keys(siteExtraBoxes).forEach(key => {
+          siteExtraBoxes[key].classList.toggle('active', key === site);
+        });
+
+        updateSummary();
+      });
+    });
+
+    /*
+      역할:
+      체크 카드 시각 활성화
+    */
+    document.querySelectorAll('.check-card').forEach(card => {
+      const input = card.querySelector('input[type="checkbox"]');
+      if (!input) return;
+
+      const sync = () => card.classList.toggle('active', input.checked);
+      input.addEventListener('change', () => {
+        sync();
+        updateSummary();
+      });
+      sync();
+    });
+
+    /*
+      역할:
+      폼 입력값 변화 감지
+    */
+    const quoteForm = document.getElementById('quoteForm');
+    quoteForm.addEventListener('input', updateSummary);
+    quoteForm.addEventListener('change', updateSummary);
+
+    /*
+      역할:
+      숫자 금액 포맷
+    */
+    function formatWon(num) {
+      return Number(num || 0).toLocaleString('ko-KR') + '원';
+    }
+
+    /*
+      역할:
+      현재 선택된 사이트 유형 코드 조회
+    */
+    function getSelectedSiteType() {
+      const checked = document.querySelector('input[name="사이트 유형"]:checked');
+      return checked ? checked.value : '';
+    }
+
+    /*
+      역할:
+      현재 선택된 사이트 유형 라벨 조회
+    */
+    function getSelectedSiteTypeLabel() {
+      const map = {
+        corporate: '기업/기관 홈페이지',
+        landing: '랜딩페이지',
+        shop: '쇼핑몰',
+        portfolio: '포트폴리오',
+        community: '커뮤니티형 사이트',
+        reservation: '예약/상담 중심 사이트'
+      };
+      const code = getSelectedSiteType();
+      return map[code] || '미선택';
+    }
+
+    /*
+      역할:
+      선택 기능 배열 조회
+    */
+    function getSelectedFeatures() {
+      return Array.from(document.querySelectorAll('input[name="필요 기능[]"]:checked')).map(el => el.value);
+    }
+
+    /*
+      역할:
+      디자인 난이도 조회
+    */
+    function getDesignLevel() {
+      const checked = document.querySelector('input[name="디자인 난이도"]:checked');
+      return checked ? checked.value : '';
+    }
+
+    /*
+      역할:
+      디자인 난이도 라벨
+    */
+    function getDesignLabel(value) {
+      const map = {
+        basic: '기본형',
+        standard: '일반 맞춤형',
+        premium: '고급 맞춤형'
+      };
+      return map[value] || '미선택';
+    }
+
+    /*
+      역할:
+      유지보수 조회
+    */
+    function getMaintenancePlan() {
+      const checked = document.querySelector('input[name="유지보수"]:checked');
+      return checked ? checked.value : '';
+    }
+
+    /*
+      역할:
+      유지보수 라벨
+    */
+    function getMaintenanceLabel(value) {
+      const map = {
+        none: '미포함',
+        '1m': '1개월',
+        '3m': '3개월',
+        '6m': '6개월',
+        '12m': '12개월'
+      };
+      return map[value] || '미선택';
+    }
+
+    /*
+      역할:
+      페이지수 숫자 변환
+    */
+    function getPageCountNumber() {
+      const raw = document.querySelector('input[name="예상 페이지 수"]').value.trim();
+      if (!raw) return 0;
+      const match = raw.match(/\d+/);
+      return match ? Number(match[0]) : 0;
+    }
+
+    /*
+      역할:
+      실시간 견적 계산
+    */
+    function calculatePreview() {
+      const siteType = getSelectedSiteType();
+      const siteBase = PRICE_CONFIG.siteBase[siteType] || 0;
+
+      const features = getSelectedFeatures();
+      const featurePrice = features.reduce((sum, name) => sum + (PRICE_CONFIG.features[name] || 0), 0);
+
+      const pageCount = getPageCountNumber();
+      let pagePrice = 0;
+      if (pageCount > PRICE_CONFIG.includedPages) {
+        pagePrice = (pageCount - PRICE_CONFIG.includedPages) * PRICE_CONFIG.extraPagePrice;
+      }
+
+      const designLevel = getDesignLevel();
+      const designPrice = PRICE_CONFIG.design[designLevel] || 0;
+
+      const maintenancePlan = getMaintenancePlan();
+      const maintenancePrice = PRICE_CONFIG.maintenance[maintenancePlan] || 0;
+
+      const supply = siteBase + featurePrice + pagePrice + designPrice + maintenancePrice;
+      const vat = Math.round(supply * 0.1);
+      const total = supply + vat;
+
+      return {
+        siteBase,
+        featurePrice,
+        pagePrice,
+        designPrice,
+        maintenancePrice,
+        supply,
+        vat,
+        total,
+        features,
+        pageCount,
+        siteType,
+        designLevel,
+        maintenancePlan
+      };
+    }
+
+    /*
+      역할:
+      추천 문구 생성
+    */
+    function buildRecommendation(preview) {
+      if (!preview.siteType) {
+        return '사이트 유형과 기능을 선택하면 추천 제작 방향이 여기에 표시됩니다.';
+      }
+
+      let message = '';
+
+      if (preview.siteType === 'corporate') {
+        message = '회사 소개와 신뢰도 중심의 구조를 추천합니다.';
+      } else if (preview.siteType === 'landing') {
+        message = '광고 유입과 전환 중심의 랜딩 구성을 추천합니다.';
+      } else if (preview.siteType === 'shop') {
+        message = '상품 진열과 구매 흐름 중심의 구성을 추천합니다.';
+      } else if (preview.siteType === 'portfolio') {
+        message = '작업 사례와 브랜딩을 강조하는 구성을 추천합니다.';
+      } else if (preview.siteType === 'community') {
+        message = '회원/게시판/자료 공유 중심 구조를 추천합니다.';
+      } else if (preview.siteType === 'reservation') {
+        message = '예약 신청과 상담 전환 중심 구조를 추천합니다.';
+      }
+
+      if (preview.features.length > 0) {
+        message += ' 선택 기능 ' + preview.features.length + '개가 포함됩니다.';
+      }
+
+      if (preview.pageCount > 0) {
+        message += ' 현재 입력 기준 ' + preview.pageCount + '페이지로 검토됩니다.';
+      }
+
+      return message;
+    }
+
+    /*
+      역할:
+      우측 요약 패널 갱신
+    */
+    function updateSummary() {
+      const preview = calculatePreview();
+
+      document.getElementById('summarySiteType').textContent = getSelectedSiteTypeLabel();
+      document.getElementById('summaryFeatureCount').textContent = preview.features.length + '개';
+      document.getElementById('summaryPageCount').textContent = preview.pageCount ? preview.pageCount + '페이지' : '기본 포함';
+      document.getElementById('summaryDesign').textContent = getDesignLabel(preview.designLevel);
+      document.getElementById('summaryMaintenance').textContent = getMaintenanceLabel(preview.maintenancePlan);
+
+      document.getElementById('summarySupply').textContent = formatWon(preview.supply);
+      document.getElementById('summaryVat').textContent = formatWon(preview.vat);
+      document.getElementById('summaryTotal').textContent = formatWon(preview.total);
+      document.getElementById('mobileSummaryTotal').textContent = formatWon(preview.total);
+
+      document.getElementById('summaryRecommendation').textContent = buildRecommendation(preview);
+
+      buildReview();
+    }
+
+    /*
+      역할:
+      최종 검토 영역 생성
+    */
+    function buildReview() {
+      const company = quoteForm.querySelector('[name="기관명/업체명"]').value.trim();
+      const manager = quoteForm.querySelector('[name="담당자 이름"]').value.trim();
+      const phone = quoteForm.querySelector('[name="연락처"]').value.trim();
+      const email = quoteForm.querySelector('[name="이메일"]').value.trim();
+      const industry = quoteForm.querySelector('[name="업종/분야"]').value.trim();
+
+      const goal = quoteForm.querySelector('[name="홈페이지 제작 목적"]').value.trim();
+      const mainMessage = quoteForm.querySelector('[name="가장 강조하고 싶은 내용"]').value.trim();
+      const pageCountRaw = quoteForm.querySelector('[name="예상 페이지 수"]').value.trim();
+      const features = getSelectedFeatures();
+      const designLabel = getDesignLabel(getDesignLevel());
+      const maintenanceLabel = getMaintenanceLabel(getMaintenancePlan());
+      const budget = quoteForm.querySelector('[name="예산 범위"]').value.trim();
+      const launchDate = quoteForm.querySelector('[name="희망 오픈일"]').value.trim();
+      const etc = quoteForm.querySelector('[name="기타 요청사항"]').value.trim();
+
+      document.getElementById('reviewBasic').textContent =
+        '기관명/업체명: ' + (company || '-') + '\n' +
+        '담당자: ' + (manager || '-') + '\n' +
+        '연락처: ' + (phone || '-') + '\n' +
+        '이메일: ' + (email || '-') + '\n' +
+        '업종/분야: ' + (industry || '-');
+
+      document.getElementById('reviewSite').textContent =
+        '사이트 유형: ' + getSelectedSiteTypeLabel() + '\n' +
+        '선택 기능: ' + (features.length ? features.join(', ') : '-') + '\n' +
+        '제작 목적: ' + (goal || '-') + '\n' +
+        '강조 내용: ' + (mainMessage || '-');
+
+      document.getElementById('reviewDesign').textContent =
+        '예상 페이지 수: ' + (pageCountRaw || '-') + '\n' +
+        '디자인 난이도: ' + designLabel + '\n' +
+        '유지보수: ' + maintenanceLabel + '\n' +
+        '예산 범위: ' + (budget || '-') + '\n' +
+        '희망 오픈일: ' + (launchDate || '-') + '\n' +
+        '기타 요청사항: ' + (etc || '-');
+    }
+
+    /*
+      역할:
+      제출 전 최소 검증
+    */
+    quoteForm.addEventListener('submit', function (e) {
+  const siteType = getSelectedSiteType();
+  const privacy = document.getElementById('privacyAgree').checked;
+
+  if (!siteType) {
+    e.preventDefault();
+    alert('사이트 유형을 선택해주세요.');
+    showStep(2);
+    return;
+  }
+
+  if (!privacy) {
+    e.preventDefault();
+    alert('개인정보 수집 동의에 체크해주세요.');
+    showStep(6);
+    return;
+  }
+
+  e.preventDefault();
+
+  const inquiryId = window.APP_UTILS.generateId('INQ');
+  const quoteId = window.APP_UTILS.generateId('QT');
+
+  document.getElementById('inquiryIdHidden').value = inquiryId;
+  document.getElementById('quoteIdHidden').value = quoteId;
+
+  window.APP_UTILS.configurePostForm(quoteForm, 'thanks.html');
+
+  const redirectUrl = window.APP_UTILS.siteBaseUrl() + 'thanks.html?quote=' + encodeURIComponent(quoteId);
+
+  quoteForm.querySelector('button[type="submit"]').disabled = true;
+  window.APP_UTILS.submitViaHiddenFrame(quoteForm, redirectUrl).catch(function () {
+    alert('접수 전송 중 문제가 발생했습니다. 다시 시도해주세요.');
+    quoteForm.querySelector('button[type="submit"]').disabled = false;
+  });
+});
+
+    /*
+      역할:
+      초기 화면 세팅
+    */
+    updateSummary();
+    showStep(1);
+  </script>
+</body>
+</html>

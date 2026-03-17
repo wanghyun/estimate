@@ -1,0 +1,12 @@
+적용 순서
+1) /estimate 폴더 전체 백업
+2) 이 ZIP의 estimate 폴더 전체 업로드/덮어쓰기
+3) 실제 사용자 진입 링크를 /estimate/index.html 로 사용
+4) Apps Script의 Code.gs는 estimate/Code.gs 또는 estimate/apps_script/Code.gs 내용으로 전체 교체 후 웹앱 재배포
+5) 캐시 새로고침(Ctrl+Shift+R)
+
+핵심 변경
+- 사용자 HTML 페이지는 config.js 직접 사용
+- 관리자 상단 고객 페이지 버튼을 index.html 로 수정
+- Code.gs에서 한글/영문 키 혼용 대응 보강
+- 예약 저장 시 quote/inquiry fallback 보강

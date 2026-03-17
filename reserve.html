@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>상담 예약</title>
+  <meta name="description" content="견적 정보를 바탕으로 상담 일정을 예약하세요." />
+  <style>
+    :root {
+      --primary: #1946b9;
+      --primary-dark: #143894;
+      --primary-light: #eef4ff;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --subtext: #6b7280;
+      --line: #dbe4ef;
+      --shadow: 0 14px 40px rgba(14, 30, 62, 0.10);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 60px auto;
+      padding: 0 20px 40px;
+    }
+
+    .hero-card,
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+
+    .hero-desc {
+      color: var(--subtext);
+      margin: 0 0 24px;
+      font-size: 15px;
+    }
+
+    .quote-box {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: #f8fbff;
+      border: 1px solid #d9e6ff;
+      display: grid;
+      gap: 10px;
+    }
+
+    .quote-box div {
+      font-size: 14px;
+    }
+
+    .quote-box strong {
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 0 0 18px;
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 15px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(25, 70, 185, 0.10);
+    }
+
+    .readonly-box {
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-size: 15px;
+      color: var(--text);
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+    }
+
+    .note {
+      margin-top: 18px;
+      color: var(--subtext);
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 16px 18px;
+      border: 1px solid #e4e9f1;
+      border-radius: 16px;
+      background: #fafcff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid #d9e1ec;
+      background: #fff;
+      color: #1f2937;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(25, 70, 185, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .loading,
+    .error {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 38px 24px;
+      text-align: center;
+      color: var(--subtext);
+    }
+
+    .error {
+      display: none;
+      color: #b42318;
+    }
+
+    @media (max-width: 860px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .form-card {
+        padding: 22px 18px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="loading" class="loading">견적 정보를 불러오는 중입니다...</div>
+    <div id="error" class="error">견적 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.</div>
+
+    <div id="content" style="display:none;">
+      <div class="hero-card">
+        <h1 class="hero-title">상담 예약</h1>
+        <p class="hero-desc">
+          견적 내용을 바탕으로 상담 일정을 예약할 수 있습니다.
+          담당자가 확인 후 순차적으로 확정 안내를 드립니다.
+        </p>
+
+        <div class="quote-box">
+          <div><strong>견적번호</strong> : <span id="quoteIdText">확인 중...</span></div>
+          <div><strong>업체명</strong> : <span id="companyNameText">확인 중...</span></div>
+          <div><strong>담당자</strong> : <span id="managerNameText">확인 중...</span></div>
+          <div><strong>연락처</strong> : <span id="phoneText">확인 중...</span></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2 class="section-title">예약 정보 입력</h2>
+
+        <form id="reserveForm" method="post" action="">
+          <input type="hidden" name="action_type" value="consult_reservation">
+          <input type="hidden" name="quote_id" id="quoteIdInput">
+          <input type="hidden" name="inquiry_id" id="inquiryIdInput">
+          <input type="hidden" name="company_name" id="companyNameInput">
+          <input type="hidden" name="manager_name" id="managerNameInput">
+          <input type="hidden" name="phone" id="phoneInput">
+          <input type="hidden" name="email" id="emailInput">
+          <input type="hidden" name="_next" value="">
+          <input type="hidden" name="reservation_id" id="reservationIdInput">
+          <input type="hidden" name="response_type" value="json">
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="preferred_date">희망 상담일</label>
+              <input type="date" id="preferred_date" name="preferred_date" required>
+            </div>
+
+            <div class="field">
+              <label for="preferred_time">희망 시간대</label>
+              <select id="preferred_time" name="preferred_time" required>
+                <option value="">선택해주세요</option>
+                <option value="오전 10:00 ~ 11:00">오전 10:00 ~ 11:00</option>
+                <option value="오전 11:00 ~ 12:00">오전 11:00 ~ 12:00</option>
+                <option value="오후 1:00 ~ 2:00">오후 1:00 ~ 2:00</option>
+                <option value="오후 2:00 ~ 3:00">오후 2:00 ~ 3:00</option>
+                <option value="오후 3:00 ~ 4:00">오후 3:00 ~ 4:00</option>
+                <option value="오후 4:00 ~ 5:00">오후 4:00 ~ 5:00</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="consult_type">상담 방식</label>
+              <select id="consult_type" name="consult_type" required>
+                <option value="">선택해주세요</option>
+                <option value="전화 상담">전화 상담</option>
+                <option value="줌 미팅">줌 미팅</option>
+                <option value="카카오톡 상담">카카오톡 상담</option>
+                <option value="대면 상담">대면 상담</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>연락 가능한 번호</label>
+              <div class="readonly-box" id="phoneReadonly">확인 중...</div>
+            </div>
+
+            <div class="field full">
+              <label for="message">상담 시 미리 전달할 내용</label>
+              <textarea id="message" name="message" placeholder="예: 예산 범위 조정, 일정 협의, 필요한 기능 추가 문의"></textarea>
+            </div>
+          </div>
+
+          <div class="note">
+            예약 접수 후 담당자가 내용을 확인하여 확정 안내를 드립니다.<br>
+            예약 상황에 따라 희망 일정은 조정될 수 있습니다.
+          </div>
+
+          <div class="actions">
+            <a href="#" id="backToQuoteBtn" class="btn">견적으로 돌아가기</a>
+            <button type="submit" class="btn btn-primary">상담 예약 접수</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+ <script src="./config.js?v=20260316-fixed"></script>
+  <script>
+    const SITE_BASE_URL = window.APP_UTILS
+      ? window.APP_UTILS.siteBaseUrl()
+      : (window.location.origin + '/estimate/');
+
+    const APPS_SCRIPT_URL = window.APP_CONFIG && window.APP_CONFIG.APPS_SCRIPT_URL
+      ? window.APP_CONFIG.APPS_SCRIPT_URL
+      : '';
+
+    const params = new URLSearchParams(location.search);
+    const quoteId = params.get('quote') || params.get('id') || '';
+
+    function showError(message) {
+      document.getElementById('loading').style.display = 'none';
+      const errorEl = document.getElementById('error');
+      errorEl.textContent = message || '견적 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.';
+      errorEl.style.display = 'block';
+    }
+
+    function loadQuoteInfo() {
+      if (!quoteId) {
+        alert('견적번호가 없습니다.');
+        location.href = SITE_BASE_URL + 'index.html';
+        return;
+      }
+
+      const callbackName = 'reserveQuoteCallback_' + Date.now();
+      const url =
+        APPS_SCRIPT_URL +
+        '?mode=quote&quote=' +
+        encodeURIComponent(quoteId) +
+        '&callback=' +
+        callbackName;
+
+      window[callbackName] = function (data) {
+        try {
+          document.getElementById('loading').style.display = 'none';
+
+          if (!data || !data.success || !data.quote) {
+            showError(data && data.message ? data.message : '견적 정보를 불러오지 못했습니다.');
+            return;
+          }
+
+          const quote = data.quote || {};
+          const inquiry = data.inquiry || {};
+
+          document.getElementById('content').style.display = 'block';
+          document.getElementById('quoteIdText').textContent = quote.quote_id || quoteId;
+          document.getElementById('companyNameText').textContent = inquiry.company_name || quote.company_name || '-';
+          document.getElementById('managerNameText').textContent = inquiry.manager_name || '-';
+          document.getElementById('phoneText').textContent = inquiry.phone || '-';
+          document.getElementById('phoneReadonly').textContent = inquiry.phone || '-';
+
+          document.getElementById('quoteIdInput').value = quote.quote_id || quoteId;
+          document.getElementById('inquiryIdInput').value = quote.inquiry_id || '';
+          document.getElementById('companyNameInput').value = inquiry.company_name || quote.company_name || '';
+          document.getElementById('managerNameInput').value = inquiry.manager_name || '';
+          document.getElementById('phoneInput').value = inquiry.phone || '';
+          document.getElementById('emailInput').value = inquiry.email || '';
+
+          document.getElementById('backToQuoteBtn').href =
+            SITE_BASE_URL + 'quote.html?quote=' + encodeURIComponent(quote.quote_id || quoteId);
+
+          // form action 직접 지정
+          document.getElementById('reserveForm').action = APPS_SCRIPT_URL;
+
+          // 오늘 이전 날짜 선택 방지
+          const dateInput = document.getElementById('preferred_date');
+          const today = new Date();
+          const yyyy = today.getFullYear();
+          const mm = String(today.getMonth() + 1).padStart(2, '0');
+          const dd = String(today.getDate()).padStart(2, '0');
+          dateInput.min = yyyy + '-' + mm + '-' + dd;
+        } finally {
+          try { delete window[callbackName]; } catch (e) {}
+        }
+      };
+
+      const script = document.createElement('script');
+      script.src = url;
+      script.onerror = function () {
+        showError('견적 정보를 불러오지 못했습니다.');
+        try { delete window[callbackName]; } catch (e) {}
+      };
+
+      document.body.appendChild(script);
+    }
+
+    function bindReserveSubmit() {
+      const form = document.getElementById('reserveForm');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn.disabled) return;
+
+        const preferredDate = document.getElementById('preferred_date').value.trim();
+        const preferredTime = document.getElementById('preferred_time').value.trim();
+        const consultType = document.getElementById('consult_type').value.trim();
+
+        if (!preferredDate) {
+          alert('희망 상담일을 선택해주세요.');
+          return;
+        }
+        if (!preferredTime) {
+          alert('희망 시간대를 선택해주세요.');
+          return;
+        }
+        if (!consultType) {
+          alert('상담 방식을 선택해주세요.');
+          return;
+        }
+
+        const currentQuoteId = document.getElementById('quoteIdInput').value || quoteId;
+        const reservationId = window.APP_UTILS && window.APP_UTILS.generateId
+          ? window.APP_UTILS.generateId('RSV')
+          : ('RSV-' + Date.now());
+
+        document.getElementById('reservationIdInput').value = reservationId;
+
+        const nextField = form.querySelector('input[name="_next"]');
+        if (nextField) nextField.value = '';
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '예약 접수 중...';
+
+        const frameName = 'reserve_hidden_frame_' + Date.now();
+        const iframe = document.createElement('iframe');
+        iframe.name = frameName;
+        iframe.style.display = 'none';
+        document.body.appendChild(iframe);
+
+        const oldTarget = form.target;
+        form.target = frameName;
+
+        let finished = false;
+
+        function cleanup() {
+          try { form.target = oldTarget || ''; } catch (e) {}
+          setTimeout(function () {
+            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+          }, 500);
+        }
+
+        function fail() {
+          if (finished) return;
+          finished = true;
+          cleanup();
+          submitBtn.disabled = false;
+          submitBtn.textContent = '상담 예약 접수';
+          alert('예약 접수 중 문제가 발생했습니다. 다시 시도해주세요.');
+        }
+
+        function success() {
+          if (finished) return;
+          finished = true;
+          cleanup();
+          location.href =
+            SITE_BASE_URL +
+            'reserve-complete.html?quote=' +
+            encodeURIComponent(currentQuoteId) +
+            '&reservation=' +
+            encodeURIComponent(reservationId);
+        }
+
+        const timeout = setTimeout(function () {
+          success();
+        }, 2500);
+
+        iframe.addEventListener('load', function () {
+          clearTimeout(timeout);
+          success();
+        });
+
+        try {
+          form.submit();
+        } catch (err) {
+          clearTimeout(timeout);
+          fail();
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadQuoteInfo();
+      bindReserveSubmit();
+    });
+  </script>
+
+</body>
+</html>

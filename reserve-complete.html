@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>예약 접수 완료</title>
+  <meta name="description" content="상담 예약 접수가 완료되었습니다." />
+  <style>
+    :root {
+      --primary: #1946b9;
+      --primary-dark: #143894;
+      --primary-light: #eef4ff;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --subtext: #6b7280;
+      --line: #dbe4ef;
+      --shadow: 0 14px 40px rgba(14, 30, 62, 0.10);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 60px auto;
+      padding: 0 20px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 34px 30px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .desc {
+      margin: 0 0 24px;
+      color: var(--subtext);
+      font-size: 15px;
+    }
+
+    .info-box {
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-row {
+      font-size: 15px;
+    }
+
+    .info-row strong {
+      color: var(--primary);
+    }
+
+    .note-box {
+      border: 1px solid #e5ebf5;
+      background: #fcfdff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: var(--subtext);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid #d9e1ec;
+      background: #fff;
+      color: #1f2937;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(25, 70, 185, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .loading,
+    .error {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 38px 24px;
+      text-align: center;
+      color: var(--subtext);
+    }
+
+    .error {
+      display: none;
+      color: #b42318;
+    }
+
+    @media (max-width: 860px) {
+      .card {
+        padding: 26px 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="loading" class="loading">예약 정보를 확인하는 중입니다...</div>
+    <div id="error" class="error">예약 접수 정보 확인에 실패했습니다.</div>
+
+    <div id="content" style="display:none;">
+      <div class="card">
+        <div class="badge">예약 접수 완료</div>
+        <h1>상담 예약이 접수되었습니다.</h1>
+        <p class="desc">
+          담당자가 확인 후 순차적으로 일정 확정 안내를 드립니다.
+          접수 내용은 아래에서 다시 확인하실 수 있습니다.
+        </p>
+
+        <div class="info-box">
+          <div class="info-row"><strong>견적번호</strong> : <span id="quoteIdText">-</span></div>
+          <div class="info-row"><strong>예약번호</strong> : <span id="reservationIdText">-</span></div>
+          <div class="info-row"><strong>업체명</strong> : <span id="companyNameText">-</span></div>
+          <div class="info-row"><strong>담당자</strong> : <span id="managerNameText">-</span></div>
+          <div class="info-row"><strong>연락처</strong> : <span id="phoneText">-</span></div>
+        </div>
+
+        <div class="note-box">
+          • 예약 상황에 따라 희망 일정은 조정될 수 있습니다.<br>
+          • 담당자가 확인한 뒤 전화 또는 안내 메시지로 확정 내용을 전달드립니다.<br>
+          • 견적 내용을 다시 보시려면 아래 버튼을 이용해주세요.
+        </div>
+
+        <div class="actions">
+          <a href="#" id="quoteBtn" class="btn">견적 다시 보기</a>
+          <a href="./index.html" class="btn btn-primary">처음으로 돌아가기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js?v=20260316-fixed"></script>
+  <script>
+    const SITE_BASE_URL = window.APP_UTILS
+      ? window.APP_UTILS.siteBaseUrl()
+      : (window.location.origin + '/estimate/');
+
+    const APPS_SCRIPT_URL = window.APP_CONFIG && window.APP_CONFIG.APPS_SCRIPT_URL
+      ? window.APP_CONFIG.APPS_SCRIPT_URL
+      : '';
+
+    function showError(message) {
+      document.getElementById('loading').style.display = 'none';
+      const errorEl = document.getElementById('error');
+      errorEl.textContent = message || '예약 접수 정보 확인에 실패했습니다.';
+      errorEl.style.display = 'block';
+    }
+
+    function loadCompleteInfo() {
+      const params = new URLSearchParams(location.search);
+      const quoteId = params.get('quote') || params.get('id') || '';
+      const reservationId = params.get('reservation') || '';
+
+      if (!quoteId) {
+        showError('견적번호가 없습니다.');
+        return;
+      }
+
+      const callbackName = 'reserveCompleteCallback_' + Date.now();
+      const url =
+        APPS_SCRIPT_URL +
+        '?mode=quote&quote=' +
+        encodeURIComponent(quoteId) +
+        '&callback=' +
+        callbackName;
+
+      window[callbackName] = function (data) {
+        try {
+          if (!data || !data.success || !data.quote) {
+            showError(data && data.message ? data.message : '예약 접수 정보를 불러오지 못했습니다.');
+            return;
+          }
+
+          const quote = data.quote || {};
+          const inquiry = data.inquiry || {};
+
+          document.getElementById('quoteIdText').textContent = quote.quote_id || quoteId || '-';
+          document.getElementById('reservationIdText').textContent = reservationId || '-';
+          document.getElementById('companyNameText').textContent = inquiry.company_name || quote.company_name || '-';
+          document.getElementById('managerNameText').textContent = inquiry.manager_name || '-';
+          document.getElementById('phoneText').textContent = inquiry.phone || '-';
+          document.getElementById('quoteBtn').href =
+            SITE_BASE_URL + 'quote.html?quote=' + encodeURIComponent(quote.quote_id || quoteId);
+
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('content').style.display = 'block';
+        } finally {
+          try { delete window[callbackName]; } catch (e) {}
+        }
+      };
+
+      const script = document.createElement('script');
+      script.src = url;
+      script.onerror = function () {
+        showError('예약 접수 정보를 불러오지 못했습니다.');
+        try { delete window[callbackName]; } catch (e) {}
+      };
+      document.body.appendChild(script);
+    }
+
+    document.addEventListener('DOMContentLoaded', loadCompleteInfo);
+  </script>
+</body>
+</html>
